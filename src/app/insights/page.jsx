@@ -5,7 +5,7 @@ import { insightsData, slugify } from '@/config/insightsData';
 import { SITE_URL, breadcrumbSchema, insightsItemListSchema } from '@/config/seo';
 
 export const metadata = {
-  title: 'Insights, Research & Whitepapers — GovernAI',
+  title: 'Insights, Research & Whitepapers',
   description:
     'Authoritative blueprints, policy SOPs, and governance frameworks for India’s sovereign AI and Digital Public Infrastructure (DPI) ecosystem, including DEPA for AI Training.',
   alternates: {

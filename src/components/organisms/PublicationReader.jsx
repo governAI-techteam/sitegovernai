@@ -255,7 +255,7 @@ export function PublicationReader({ insight, related = [], prev, next }) {
                 )}
 
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -384,7 +384,7 @@ export function PublicationReader({ insight, related = [], prev, next }) {
                 </a>.
               </p>
               <Link
-                href="/contact"
+                href="/contact/"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

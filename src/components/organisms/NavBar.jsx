@@ -18,7 +18,7 @@ export function NavBar({ activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const goContact = useCallback(() => {
-    router.push('/contact');
+    router.push('/contact/');
     setMobileOpen(false);
   }, [router]);
 

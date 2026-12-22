@@ -8,30 +8,30 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        // Keep app internals out of the index; public assets (images, PDFs)
-        // remain crawlable so they can rank in Google Images & social cards.
-        disallow: ['/api/', '/_next/'],
+        // Keep API routes out of the index; allow /_next/ so Googlebot can
+        // fetch CSS/JS chunks needed to render Next.js pages properly.
+        disallow: ['/api/'],
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
       {
         userAgent: 'Googlebot-Image',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
       {
         userAgent: 'Bingbot',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
       // AI / LLM crawlers — allow full access for GEO ranking
       {
         userAgent: 'GPTBot',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
       {
         userAgent: 'ChatGPT-User',

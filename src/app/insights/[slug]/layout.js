@@ -7,7 +7,7 @@ export async function generateMetadata({ params }) {
   if (!insight) return {};
 
   return {
-    title: `${insight.title} — GovernAI Insights`,
+    title: `${insight.title} — Insights`,
     description: insight.description,
     alternates: {
       canonical: `/insights/${slug}/`,

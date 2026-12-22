@@ -66,7 +66,7 @@ export function AnnouncementBanner() {
           >
             {/* Clickable Banner Content */}
             <Link
-              href="/office-hours"
+              href="/office-hours/"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

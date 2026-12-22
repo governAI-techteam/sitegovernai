@@ -9,11 +9,11 @@ export const metadata = {
   description:
     'Interactive 60-minute virtual sessions with our expert for UP Government Officials. Pre-submit operational queries, explore Agentic AI and Harness, and assist with institutional task Gen-AI Workflows.',
   alternates: {
-    canonical: '/office-hours',
+    canonical: '/office-hours/',
   },
   openGraph: {
     type: 'website',
-    url: `${SITE_URL}/office-hours`,
+    url: `${SITE_URL}/office-hours/`,
     title: 'GovernAI Workflow Clinic — Practical AI Guidance & Task Resolution',
     description:
       'Live 60-minute interactive sessions with our expert. Pre-submit your operational queries, explore Agentic AI and Harness, and assist with institutional task Gen-AI Workflows.',
@@ -24,12 +24,12 @@ export default function OfficeHoursPage() {
   const jsonLd = [
     breadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Workflow Clinic', path: '/office-hours' },
+      { name: 'Workflow Clinic', path: '/office-hours/' },
     ]),
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': `${SITE_URL}/office-hours#service`,
+      '@id': `${SITE_URL}/office-hours/#service`,
       name: 'GovernAI Workflow Clinic & Practical AI Guidance',
       provider: { '@id': `${SITE_URL}/#organization` },
       description:
