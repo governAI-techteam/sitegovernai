@@ -638,22 +638,13 @@ function ImageCard() {
           }
         }
 
-        .team-grid { grid-template-columns: repeat(6, 1fr); }
-        .team-grid > * { grid-column: span 2; }
-        .team-grid > *:nth-child(4) { grid-column: 2 / span 2; }
-        .team-grid > *:nth-child(5) { grid-column: 4 / span 2; }
+        .team-grid { grid-template-columns: repeat(3, 1fr); }
 
         @media (max-width: 900px) {
           .team-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .team-grid > *,
-          .team-grid > *:nth-child(4),
-          .team-grid > *:nth-child(5) {
-            grid-column: auto !important;
-          }
         }
         @media (max-width: 560px) {
           .team-grid { grid-template-columns: 1fr !important; }
-          .team-grid > * { grid-column: auto !important; }
           .team-member-card {
             padding: 24px 16px 20px !important;
           }
@@ -726,7 +717,7 @@ function ImageCard() {
           className="team-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: 'clamp(20px, 2vw, 28px)',
             marginBottom: 'clamp(48px, 6vw, 72px)',
           }}
@@ -742,7 +733,7 @@ function ImageCard() {
           className="team-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: 'clamp(20px, 2vw, 28px)',
           }}
         >
