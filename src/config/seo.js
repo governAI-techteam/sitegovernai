@@ -468,6 +468,21 @@ export function teamSchema() {
         'Civil engineer overseeing academy operations, training delivery, process optimization, and organizational execution across initiatives.',
       knowsAbout: ['Operations Management', 'Training Delivery', 'Process Optimization'],
     },
+    {
+      id: 'priyam-tyagi',
+      name: 'Priyam Tyagi',
+      jobTitle: 'AI Governance Researcher and Trainer',
+      image: '/assets/img/Team/team_priyam.jpeg',
+      description:
+        'Doctoral Scholar at Jamia Millia Islamia with a UGC-NET qualification in Political Science, leading research and capacity-building initiatives across state government training programs. Specializes in digital statecraft, AI governance, Digital Public Infrastructure (DPI), regulatory evaluation, and executive capacity-building for civil servants.',
+      knowsAbout: [
+        'Digital Statecraft',
+        'AI Governance',
+        'Digital Public Infrastructure (DPI)',
+        'Regulatory Evaluation',
+        'Executive Capacity-Building',
+      ],
+    },
   ];
 
   return people.map((p) => ({

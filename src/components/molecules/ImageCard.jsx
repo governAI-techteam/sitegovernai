@@ -67,6 +67,14 @@ const teamMembers = [
     description:
       'Civil engineer overseeing academy operations, training delivery, process optimization, and organizational execution. Responsible for ensuring efficient program management and operational excellence across initiatives.',
   },
+  {
+    name: 'Priyam Tyagi',
+    role: 'AI Governance Researcher and Trainer',
+    image: '/assets/img/Team/team_priyam.jpeg',
+    linkedin: 'https://www.linkedin.com/in/priyam-tyagi-ab5257351/',
+    description:
+      'Doctoral Scholar at Jamia Millia Islamia with a UGC-NET qualification in Political Science, leading research and capacity-building initiatives across state government training programs. Specializes in digital statecraft, AI governance, Digital Public Infrastructure (DPI), regulatory evaluation, and executive capacity-building for civil servants.',
+  },
 ];
 
 const advisors = [
