@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { tokens } from '@/theme/tokens';
 
 export const metadata = {
-  title: 'Page Not Found — GovernAI',
+  title: 'Page Not Found',
   description:
     'The page you are looking for does not exist. Explore GovernAI for AI governance, responsible AI training, ISO/IEC 42001 compliance, and policy advisory.',
   robots: {

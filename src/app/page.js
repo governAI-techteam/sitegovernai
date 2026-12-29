@@ -11,14 +11,12 @@ import { DomainsSection } from '@/components/organisms/DomainsSection';
 import ClientsMarqueeSection from '@/components/organisms/ClientsMarqueeSection';
 
 import InsightsCarouselSection from '@/components/organisms/InsightsCarouselSection';
-import { ResearchPreviewSection } from '@/components/organisms/ResearchPreviewSection';
 import ImageCard from '@/components/molecules/ImageCard';
 import { Footer } from '@/components/organisms/Footer';
 import { Preloader } from '@/components/molecules/Preloader';
 import { EventModal } from '@/components/organisms/EventModal';
 import { ScrollProgress } from '@/components/atoms/ScrollProgress';
-import { Reveal } from '@/components/atoms/Reveal';
-import { webPageSchema, insightsItemListSchema, stateServiceAreasSchema } from '@/config/seo';
+import { webPageSchema, insightsItemListSchema, stateServiceAreasSchema, safeJsonLd } from '@/config/seo';
 import { insightsData, slugify } from '@/config/insightsData';
 
 /* Module-level flag — persists across SPA navigations, resets on full reload */
@@ -68,7 +66,7 @@ export default function GovernAI() {
     <ScrollProvider sectionRefs={sectionRefs}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(homeJsonLd) }}
       />
       {!skipLoader && <Preloader />}
       <ScrollProgress />
@@ -96,9 +94,8 @@ export default function GovernAI() {
 
         <Divider />
 
-        {/* 4. Insights & Research */}
-        <section id="insights" aria-label="Governance Intelligence, Research & Impact" ref={(el) => (sectionRefs.current['insights'] = el)}>
-          <ResearchPreviewSection />
+        {/* 4. Insights & Impact */}
+        <section id="insights" aria-label="Insights and Impact" ref={(el) => (sectionRefs.current['insights'] = el)}>
           <InsightsCarouselSection />
         </section>
 

@@ -1,7 +1,7 @@
 import { PageNav } from '@/components/organisms/PageNav';
 import { ContactSection } from '@/components/organisms/ContactSection';
 import { Footer } from '@/components/organisms/Footer';
-import { SITE_URL, breadcrumbSchema } from '@/config/seo';
+import { SITE_URL, breadcrumbSchema, safeJsonLd } from '@/config/seo';
 
 export const metadata = {
   title: 'Contact Us — AI Governance & Compliance Enquiries',
@@ -41,7 +41,7 @@ export default function ContactPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <PageNav />
       <main>

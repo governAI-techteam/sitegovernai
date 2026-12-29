@@ -33,7 +33,6 @@ const footerLinks = [
   {
     heading: 'Resources',
     links: [
-      { label: 'Workflow Clinic', href: '/office-hours/' },
       { label: 'Contact Us', href: '/contact/' },
       { label: 'Privacy Policy', href: '/assets/pdf/legal/GovernAI-Privacy-Policy.pdf', external: true },
       { label: 'Terms of Use', href: '/assets/pdf/legal/GovernAI-Terms-of-Use.pdf', external: true },
@@ -137,7 +136,7 @@ export function Footer() {
         }} />
 
         <div style={{
-          maxWidth: 1280,
+          maxWidth: 1360,
           margin: '0 auto',
           padding: isMobile ? '48px 20px 28px' : '80px 24px 40px',
           position: 'relative',
@@ -294,6 +293,7 @@ export function Footer() {
             gap: 16,
             flexDirection: isMobile ? 'column' : 'row',
             textAlign: isMobile ? 'center' : undefined,
+            paddingRight: isMobile ? 0 : 68,
           }}>
             <p style={{
               fontSize: 13,
@@ -337,7 +337,7 @@ export function Footer() {
               <a
                 href="https://www.divyakush.com/"
                 target="_blank"
-                rel="me noopener"
+                rel="me noopener noreferrer"
                 style={{
                   color: 'rgba(234, 105, 38, 0.6)',
                   textDecoration: 'none',

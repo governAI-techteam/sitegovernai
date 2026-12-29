@@ -71,6 +71,7 @@ const teamMembers = [
     name: 'Priyam Tyagi',
     role: 'AI Governance Researcher and Trainer',
     image: '/assets/img/Team/team_priyam.jpeg',
+    disableWebp: true,
     linkedin: 'https://www.linkedin.com/in/priyam-tyagi-ab5257351/',
     description:
       'Doctoral Scholar at Jamia Millia Islamia with a UGC-NET qualification in Political Science, leading research and capacity-building initiatives across state government training programs. Specializes in digital statecraft, AI governance, Digital Public Infrastructure (DPI), regulatory evaluation, and executive capacity-building for civil servants.',
@@ -185,6 +186,7 @@ function MemberCard({ member, index }) {
             alt={member.name}
             width={112}
             height={112}
+            disableWebp={Boolean(member.disableWebp)}
             onError={() => setImgSrc(FALLBACK_AVATAR)}
             style={{
               width: '100%',
@@ -657,7 +659,7 @@ function ImageCard() {
           paddingBottom: 'clamp(48px, 8vw, 120px)',
           paddingLeft: 16,
           paddingRight: 16,
-          maxWidth: 1280,
+          maxWidth: 1360,
           margin: '0 auto',
         }}
       >

@@ -40,6 +40,9 @@ export function EventModal() {
   const [isPaused, setIsPaused] = useState(false);
   const isMobile = useIsMobile();
   const backdropRef = useRef(null);
+  const cardRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
 
   // Open modal on every site visit / page reload after preloader finishes
   useEffect(() => {
@@ -70,15 +73,20 @@ export function EventModal() {
     setCurrentSlide((prev) => (prev - 1 + UNGA_PHOTOS.length) % UNGA_PHOTOS.length);
   }, []);
 
-  // Lock body scroll when modal is open
+  // Manage focus, keyboard shortcuts, and scroll containment when modal is open
   useEffect(() => {
     if (!isOpen) return;
+    previouslyFocusedRef.current = document.activeElement;
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
-    // Keyboard 'Escape' dismiss per light-dismiss guidance
+    const focusTimer = setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 50);
+
+    // Keyboard 'Escape' dismiss, arrow navigation, and Tab focus containment
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         handleClose();
@@ -86,14 +94,32 @@ export function EventModal() {
         nextSlide();
       } else if (e.key === 'ArrowLeft') {
         prevSlide();
+      } else if (e.key === 'Tab' && cardRef.current) {
+        const focusables = cardRef.current.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      clearTimeout(focusTimer);
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedRef.current && typeof previouslyFocusedRef.current.focus === 'function') {
+        previouslyFocusedRef.current.focus();
+      }
     };
   }, [isOpen, handleClose, nextSlide, prevSlide]);
 
@@ -137,14 +163,16 @@ export function EventModal() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: isMobile ? '14px' : '24px',
+            padding: isMobile ? '12px' : '20px',
             background: 'rgba(10, 14, 22, 0.76)',
             backdropFilter: 'blur(14px) saturate(140%)',
             WebkitBackdropFilter: 'blur(14px) saturate(140%)',
             overflowY: 'auto',
+            overscrollBehavior: 'contain',
           }}
         >
           <motion.div
+            ref={cardRef}
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
@@ -152,11 +180,12 @@ export function EventModal() {
             style={{
               position: 'relative',
               width: '100%',
-              maxWidth: 760,
-              maxHeight: isMobile ? '94vh' : '88vh',
+              maxWidth: 'min(760px, 94vw)',
+              maxHeight: isMobile ? '94dvh' : '92dvh',
               overflowY: 'auto',
+              overscrollBehavior: 'contain',
               background: '#ffffff',
-              borderRadius: isMobile ? 22 : 28,
+              borderRadius: isMobile ? 22 : 26,
               boxShadow: '0 32px 80px -15px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(241, 106, 36, 0.18)',
               display: 'flex',
               flexDirection: 'column',
@@ -177,18 +206,20 @@ export function EventModal() {
 
             {/* Close Button (✕) */}
             <button
+              ref={closeBtnRef}
+              type="button"
               onClick={handleClose}
               aria-label="Close event spotlight modal"
               style={{
                 position: 'absolute',
-                top: 16,
-                right: 16,
+                top: isMobile ? 12 : 14,
+                right: isMobile ? 12 : 14,
                 zIndex: 10,
-                width: 36,
-                height: 36,
+                width: isMobile ? 34 : 36,
+                height: isMobile ? 34 : 36,
                 borderRadius: '50%',
                 border: '1px solid rgba(0,0,0,0.08)',
-                background: 'rgba(255, 255, 255, 0.94)',
+                background: 'rgba(255, 255, 255, 0.96)',
                 color: '#4a5568',
                 display: 'flex',
                 alignItems: 'center',
@@ -215,18 +246,19 @@ export function EventModal() {
             </button>
 
             {/* Modal Body */}
-            <div style={{ padding: isMobile ? '20px 18px 24px' : '28px 34px 32px' }}>
-              {/* Eyebrow Badge */}
+            <div style={{ padding: isMobile ? '14px 14px 16px' : '18px 26px 20px' }}>
+              {/* Eyebrow Badge — reserves right clearance so close button never overlaps */}
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 8,
-                  padding: '4px 10px',
+                  gap: 7,
+                  padding: isMobile ? '4px 9px' : '4px 10px',
                   borderRadius: 4,
                   background: 'rgba(241, 106, 36, 0.08)',
                   border: '1px solid rgba(241, 106, 36, 0.24)',
-                  marginBottom: 12,
+                  marginBottom: isMobile ? 6 : 8,
+                  maxWidth: 'calc(100% - 46px)',
                 }}
               >
                 <span
@@ -234,18 +266,20 @@ export function EventModal() {
                     width: 7,
                     height: 7,
                     borderRadius: '50%',
+                    flexShrink: 0,
                     background: '#f16a24',
                     boxShadow: '0 0 6px rgba(241, 106, 36, 0.6)',
                   }}
                 />
                 <span
                   style={{
-                    fontSize: 11,
+                    fontSize: isMobile ? 10 : 11,
                     fontWeight: 700,
-                    letterSpacing: '0.1em',
+                    letterSpacing: isMobile ? '0.07em' : '0.1em',
                     textTransform: 'uppercase',
                     color: tokens.primary,
                     fontFamily: tokens.fonts.body,
+                    lineHeight: 1.35,
                   }}
                 >
                   Official Affiliate Session · ITU &amp; UNDP Digital@UNGA 🇮🇳🇳🇴
@@ -257,11 +291,11 @@ export function EventModal() {
                 id="unga-modal-title"
                 style={{
                   fontFamily: tokens.fonts.display,
-                  fontSize: isMobile ? '20px' : '26px',
+                  fontSize: isMobile ? '17.5px' : 'clamp(20px, 2.2vw, 24px)',
                   fontWeight: 800,
                   letterSpacing: '-0.03em',
                   color: tokens.onSurface,
-                  margin: '0 0 6px 0',
+                  margin: '0 0 3px 0',
                   lineHeight: 1.2,
                 }}
               >
@@ -270,10 +304,10 @@ export function EventModal() {
               <div
                 style={{
                   fontFamily: tokens.fonts.display,
-                  fontSize: isMobile ? '13.5px' : '15px',
+                  fontSize: isMobile ? '12.5px' : '14.5px',
                   fontWeight: 700,
                   color: tokens.primary,
-                  marginBottom: 10,
+                  marginBottom: isMobile ? 6 : 8,
                   letterSpacing: '-0.01em',
                 }}
               >
@@ -282,10 +316,10 @@ export function EventModal() {
               <p
                 id="unga-modal-desc"
                 style={{
-                  fontSize: isMobile ? '13px' : '14px',
-                  lineHeight: 1.6,
+                  fontSize: isMobile ? '12px' : '13.5px',
+                  lineHeight: isMobile ? 1.48 : 1.55,
                   color: tokens.secondary,
-                  margin: '0 0 18px 0',
+                  margin: isMobile ? '0 0 10px 0' : '0 0 12px 0',
                   fontFamily: tokens.fonts.body,
                 }}
               >
@@ -296,10 +330,10 @@ export function EventModal() {
               <div
                 style={{
                   background: '#ffffff',
-                  borderRadius: 16,
+                  borderRadius: 14,
                   border: '1.5px solid rgba(241, 106, 36, 0.2)',
-                  padding: isMobile ? '12px 10px 10px' : '16px 20px 14px',
-                  marginBottom: 20,
+                  padding: isMobile ? '8px 8px 6px' : '9px 14px 9px',
+                  marginBottom: isMobile ? 10 : 12,
                   boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
                 }}
               >
@@ -309,13 +343,13 @@ export function EventModal() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: 10,
-                    marginBottom: 10,
+                    marginBottom: isMobile ? 4 : 6,
                   }}
                 >
                   <span style={{ width: 20, height: 1.5, background: 'rgba(241, 106, 36, 0.35)' }} />
                   <span
                     style={{
-                      fontSize: 10.5,
+                      fontSize: 10,
                       fontWeight: 800,
                       letterSpacing: '0.14em',
                       textTransform: 'uppercase',
@@ -328,7 +362,7 @@ export function EventModal() {
                   <span style={{ width: 20, height: 1.5, background: 'rgba(241, 106, 36, 0.35)' }} />
                 </div>
 
-                {/* Banner image — fills the container width without restrictive maxHeight clamping */}
+                {/* Banner image — fills the container width cleanly */}
                 <div
                   style={{
                     width: '100%',
@@ -347,7 +381,7 @@ export function EventModal() {
                     style={{
                       width: '100%',
                       height: 'auto',
-                      maxHeight: isMobile ? 85 : 125,
+                      maxHeight: isMobile ? 52 : 'clamp(58px, 8dvh, 84px)',
                       objectFit: 'contain',
                       display: 'block',
                     }}
@@ -359,10 +393,10 @@ export function EventModal() {
               <div
                 style={{
                   position: 'relative',
-                  borderRadius: 18,
+                  borderRadius: 16,
                   overflow: 'hidden',
                   background: '#0d1117',
-                  marginBottom: 20,
+                  marginBottom: isMobile ? 10 : 12,
                   boxShadow: '0 12px 32px -6px rgba(0,0,0,0.22)',
                 }}
                 onMouseEnter={() => setIsPaused(true)}
@@ -373,7 +407,7 @@ export function EventModal() {
                   style={{
                     position: 'relative',
                     width: '100%',
-                    height: isMobile ? 220 : 320,
+                    height: isMobile ? 'clamp(148px, 24dvh, 210px)' : 'clamp(170px, 28dvh, 250px)',
                     overflow: 'hidden',
                   }}
                 >
@@ -434,17 +468,18 @@ export function EventModal() {
                     {currentSlide + 1} / {UNGA_PHOTOS.length}
                   </div>
 
-                  {/* Prev Button */}
+                  {/* Prev Button — positioned above caption band so arrows never overlap slide title */}
                   <button
+                    type="button"
                     onClick={prevSlide}
                     aria-label="Previous event photo"
                     style={{
                       position: 'absolute',
                       left: 10,
-                      top: '50%',
+                      top: isMobile ? '32%' : '44%',
                       transform: 'translateY(-50%)',
-                      width: 34,
-                      height: 34,
+                      width: isMobile ? 30 : 34,
+                      height: isMobile ? 30 : 34,
                       borderRadius: '50%',
                       background: 'rgba(255, 255, 255, 0.88)',
                       border: 'none',
@@ -473,15 +508,16 @@ export function EventModal() {
 
                   {/* Next Button */}
                   <button
+                    type="button"
                     onClick={nextSlide}
                     aria-label="Next event photo"
                     style={{
                       position: 'absolute',
                       right: 10,
-                      top: '50%',
+                      top: isMobile ? '32%' : '44%',
                       transform: 'translateY(-50%)',
-                      width: 34,
-                      height: 34,
+                      width: isMobile ? 30 : 34,
+                      height: isMobile ? 30 : 34,
                       borderRadius: '50%',
                       background: 'rgba(255, 255, 255, 0.88)',
                       border: 'none',
@@ -558,6 +594,7 @@ export function EventModal() {
                   {UNGA_PHOTOS.map((_, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => setCurrentSlide(idx)}
                       aria-label={`Go to slide ${idx + 1}`}
                       style={{
@@ -586,9 +623,10 @@ export function EventModal() {
                 }}
               >
                 <button
+                  type="button"
                   onClick={handleClose}
                   style={{
-                    padding: '11px 20px',
+                    padding: isMobile ? '9px 16px' : '10px 20px',
                     borderRadius: 12,
                     border: '1px solid rgba(0,0,0,0.12)',
                     background: '#ffffff',
@@ -609,12 +647,13 @@ export function EventModal() {
                   Close
                 </button>
                 <button
+                  type="button"
                   onClick={handleScrollToMoments}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
-                    padding: '11px 24px',
+                    padding: isMobile ? '9px 18px' : '10px 22px',
                     borderRadius: 12,
                     border: 'none',
                     background: 'linear-gradient(135deg, #f16a24 0%, #ff8c42 100%)',

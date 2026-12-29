@@ -1,14 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
   publish = "out"
 
 [build.environment]
   NODE_VERSION = "20"
-  SECRETS_SCAN_OMIT_KEYS = "SMTP_HOST,SMTP_PORT,SMTP_USER,NEXT_PUBLIC_RAZORPAY_KEY_ID,RAZORPAY_KEY_ID"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
 
 # ── Cache-Control for immutable hashed assets ──
 [[headers]]
@@ -20,51 +17,134 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    X-XSS-Protection = "1; mode=block"
+    X-XSS-Protection = "0"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Cross-Origin-Resource-Policy = "same-origin"
     X-DNS-Prefetch-Control = "on"
 
-# ── API Redirects for Netlify Serverless Functions ──
+# ── Allow public brand & share assets to be embedded/fetched cross-origin ──
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/logos/*"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/twitter-image"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/insights/*.webp"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/insights/*.jpg"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+[[headers]]
+  for = "/insights/*.jpeg"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+# ── Permanently discontinued routes (HTTP 410 Gone) ──
 [[redirects]]
-  from = "/api/create-order"
-  to = "/.netlify/functions/create-order"
-  status = 200
+  from = "/office-hours"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/create-order/"
-  to = "/.netlify/functions/create-order"
-  status = 200
+  from = "/office-hours/*"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/verify-payment"
-  to = "/.netlify/functions/verify-payment"
-  status = 200
+  from = "/docs"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/verify-payment/"
-  to = "/.netlify/functions/verify-payment"
-  status = 200
+  from = "/docs/*"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/calendly/create-link"
-  to = "/.netlify/functions/calendly-create-link"
-  status = 200
+  from = "/insights/operationalizing-depa-for-ai-training"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/calendly/create-link/"
-  to = "/.netlify/functions/calendly-create-link"
-  status = 200
+  from = "/insights/operationalizing-depa-for-ai-training/*"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/send-confirmation"
-  to = "/.netlify/functions/send-confirmation"
-  status = 200
+  from = "/insights/how-artificial-intelligence-is-reimagining-agriculture-in-india-this-kharif-season-and-beyond"
+  to = "/404.html"
+  status = 410
+  force = true
 
 [[redirects]]
-  from = "/api/send-confirmation/"
-  to = "/.netlify/functions/send-confirmation"
-  status = 200
+  from = "/insights/how-artificial-intelligence-is-reimagining-agriculture-in-india-this-kharif-season-and-beyond/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/panchatantra-2-0-a-culturally-grounded-approach-for-childrens-digital-rights-and-online-safety"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/panchatantra-2-0-a-culturally-grounded-approach-for-childrens-digital-rights-and-online-safety/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/ai-regulation-cant-wait-for-perfect-evidence"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/ai-regulation-cant-wait-for-perfect-evidence/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/deepseek-in-deep-trouble-india-to-lead-ai-governance-labyrinth"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/insights/deepseek-in-deep-trouble-india-to-lead-ai-governance-labyrinth/*"
+  to = "/404.html"
+  status = 410
+  force = true

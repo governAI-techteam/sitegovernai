@@ -13,6 +13,7 @@ import {
   developerSchema,
   creativeWorkSchema,
   trustBackboneSchema,
+  safeJsonLd,
 } from '@/config/seo';
 import { getDeveloperData } from '@/config/developer';
 import './globals.css';
@@ -133,12 +134,6 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-        {/* Preload critical display font for faster LCP */}
-        <link
-          rel="preload"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-          as="style"
-        />
         {/* Developer credits — standard web convention */}
         <link rel="author" href="/humans.txt" />
         {/* Developer identity backlinks (rel=me) — invisible, standard identity
@@ -155,7 +150,7 @@ export default async function RootLayout({ children }) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
       </head>
       <body

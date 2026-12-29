@@ -61,7 +61,7 @@ function DomainCard({ card, idx }) {
             </div>
           ))}
         </div>
-        <button className="ds-learn-more" onClick={() => router.push('/contact')}>
+        <button className="ds-learn-more" onClick={() => router.push('/contact/')}>
           Learn More <span className="ds-arrow">→</span>
         </button>
       </div>

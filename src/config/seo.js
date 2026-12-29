@@ -6,6 +6,18 @@
 
 export const SITE_URL = 'https://www.governai.info';
 
+/* Safely serialize JSON-LD for inline <script type="application/ld+json">
+   by escaping HTML-significant characters and line separators so dynamic
+   strings cannot break out of the script tag. */
+export function safeJsonLd(data) {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 export const SITE = {
   name: 'GovernAI',
   legalName: 'GovernAI OPC Pvt. Ltd.',

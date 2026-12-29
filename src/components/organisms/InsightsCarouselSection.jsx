@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { SafeImage } from '@/components/atoms/SafeImage';
@@ -147,14 +148,14 @@ export default function InsightsCarouselSection() {
         </p>
       </motion.div>
 
-      {/* Carousel — constrained to 1280px container for full-page visual harmony */}
+      {/* Carousel — constrained to 1360px container for full-page visual harmony */}
       <div
         ref={trackRef}
         style={{
           position: 'relative',
           overflow: 'hidden',
           zIndex: 1,
-          maxWidth: 1280,
+          maxWidth: 1360,
           margin: '0 auto',
         }}
         onTouchStart={handleTouchStart}
@@ -196,7 +197,7 @@ export default function InsightsCarouselSection() {
                   opacity: isActive ? 1 : 0.4,
                   transform: isActive ? 'scale(1)' : 'scale(0.9)',
                   filter: isActive ? 'none' : 'brightness(0.95)',
-                  cursor: isActive ? 'default' : 'pointer',
+                  cursor: 'pointer',
                   boxShadow: isActive
                     ? isMobile
                       ? '0 20px 50px rgba(16,24,40,0.24), 0 8px 20px rgba(241,106,36,0.1)'
@@ -338,7 +339,7 @@ export default function InsightsCarouselSection() {
         justifyContent: 'space-between',
         gap: 0,
         width: isMobile ? '85%' : '68%',
-        maxWidth: isMobile ? undefined : 870,
+        maxWidth: isMobile ? undefined : 925,
         margin: isMobile ? '40px auto 0' : 'clamp(28px, 3.5vw, 48px) auto 0',
       }}>
         {/* Prev */}
@@ -462,6 +463,32 @@ export default function InsightsCarouselSection() {
       }}>
         <span style={{ color: tokens.primary }}>{String(current + 1).padStart(2, '0')}</span>
         <span style={{ opacity: 0.4 }}> / {String(total).padStart(2, '0')}</span>
+      </div>
+
+      {/* Link to full Insights archive */}
+      <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', marginTop: isMobile ? 22 : 26 }}>
+        <Link
+          href="/insights/"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '11px 24px',
+            borderRadius: 12,
+            background: '#ffffff',
+            border: '1.5px solid rgba(241, 106, 36, 0.3)',
+            color: tokens.primary,
+            fontFamily: tokens.fonts.display,
+            fontSize: 13.5,
+            fontWeight: 700,
+            textDecoration: 'none',
+            boxShadow: '0 4px 14px rgba(16, 24, 40, 0.05)',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          <span>View All Insights</span>
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </div>
   );

@@ -1,22 +1,25 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  /* ── Static export for Netlify deployment ── */
-  output: 'export',
+import nextConstants from 'next/constants.js';
 
-  /* ── URL consistency ── */
-  trailingSlash: true,
+const { PHASE_DEVELOPMENT_SERVER } = nextConstants;
 
-  /* ── Remove X-Powered-By header (information leakage) ── */
-  poweredByHeader: false,
+/** @type {(phase: string) => import('next').NextConfig} */
+export default function nextConfig(phase) {
+  return {
+    /* ── Static export for Netlify deployment (omitted during `next dev` so unknown
+     *    dynamic slugs invoke `notFound()` / HTTP 404 instead of Next dev server's
+     *    missing-`generateStaticParams` HTTP 500 error) ── */
+    ...(phase !== PHASE_DEVELOPMENT_SERVER ? { output: 'export' } : {}),
 
-  /* ── Image optimization ── */
-  images: {
-    formats: ['image/webp'],
-    unoptimized: true,
-  },
+    /* ── URL consistency ── */
+    trailingSlash: true,
 
-  /* ── Dev origins ── */
-  allowedDevOrigins: ['https://wise-lion.slim.show'],
-};
+    /* ── Remove X-Powered-By header (information leakage) ── */
+    poweredByHeader: false,
 
-export default nextConfig;
+    /* ── Image optimization ── */
+    images: {
+      formats: ['image/webp'],
+      unoptimized: true,
+    },
+  };
+}

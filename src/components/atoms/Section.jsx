@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useCallback } from 'react';
 import { tokens } from '@/theme/tokens';
 
 export function Section({
@@ -12,15 +12,17 @@ export function Section({
   style = {},
   ...rest
 }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const refs = sectionRefs;
-    // eslint-disable-next-line react-hooks/immutability
-    if (refs && id) refs.current[id] = ref.current;
-  }, [id, sectionRefs]);
+  const assignRef = useCallback(
+    (el) => {
+      if (sectionRefs?.current && id) {
+        Object.assign(sectionRefs.current, { [id]: el });
+      }
+    },
+    [id, sectionRefs]
+  );
   return (
     <section
-      ref={ref}
+      ref={assignRef}
       id={id}
       className={`mobile-p-sm mobile-padding ${className}`.trim()}
       style={{

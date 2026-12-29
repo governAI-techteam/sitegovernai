@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { SafeImage } from '@/components/atoms/SafeImage';
 import { tokens } from '@/theme/tokens';
-import { AnnouncementBanner } from '@/components/organisms/AnnouncementBanner';
 
 const LINKS = [
   { label: 'Footprints', href: '/#platform' },
@@ -35,8 +34,7 @@ export function PageNav() {
       transition={{ type: 'spring', stiffness: 260, damping: 30 }}
       style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000 }}
     >
-      <AnnouncementBanner />
-      <div className="page-nav-wrap" style={{ maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-nav-wrap" style={{ maxWidth: 1360, margin: '0 auto' }}>
         <nav
           className="page-nav-bar"
           style={{

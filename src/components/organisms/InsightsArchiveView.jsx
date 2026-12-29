@@ -2,11 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { tokens } from '@/theme/tokens';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { SafeImage } from '@/components/atoms/SafeImage';
-import { INSIGHT_CATEGORIES, slugify } from '@/config/insightsData';
+import { slugify } from '@/config/insightsData';
 
 function formatDate(isoDate) {
   if (!isoDate) return null;
@@ -22,41 +22,22 @@ function formatDate(isoDate) {
 
 export function InsightsArchiveView({ initialItems = [] }) {
   const isMobile = useIsMobile();
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
 
-  // Filter items by category and search query
   const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return initialItems;
     return initialItems.filter((item) => {
-      // Category match
-      const itemCategory = item.category || 'moment';
-      const matchesCategory =
-        selectedCategory === 'all' || itemCategory === selectedCategory;
-
-      if (!matchesCategory) return false;
-
-      // Search match
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
       const titleMatch = item.title?.toLowerCase().includes(q);
       const descMatch = item.description?.toLowerCase().includes(q);
       const tagMatch = item.tags?.some((t) => t.toLowerCase().includes(q));
       const locMatch = item.location?.toLowerCase().includes(q);
-
       return titleMatch || descMatch || tagMatch || locMatch;
     });
-  }, [initialItems, selectedCategory, searchQuery]);
-
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault();
-    if (!newsletterEmail || !newsletterEmail.includes('@')) return;
-    setNewsletterSubmitted(true);
-  };
+  }, [initialItems, searchQuery]);
 
   return (
-    <div style={{ background: '#fafbfc', minHeight: '100vh', paddingTop: isMobile ? 80 : 100 }}>
+    <div style={{ background: '#fafbfc', minHeight: '100dvh', paddingTop: isMobile ? 84 : 104 }}>
       {/* Hero Header */}
       <section
         style={{
@@ -98,7 +79,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
                 fontFamily: tokens.fonts.body,
               }}
             >
-              National AI Governance Publications
+              Insights &amp; Impact
             </span>
           </div>
 
@@ -113,7 +94,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
               margin: '0 0 16px 0',
             }}
           >
-            Insights, Research &amp;{' '}
+            Field Engagements &amp;{' '}
             <span
               style={{
                 background: 'linear-gradient(135deg, #f16a24 0%, #ff8c42 100%)',
@@ -122,7 +103,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
                 WebkitTextFillColor: 'transparent',
               }}
             >
-              Whitepapers
+              Impact
             </span>
           </h1>
 
@@ -136,12 +117,13 @@ export function InsightsArchiveView({ initialItems = [] }) {
               margin: '0 auto 32px auto',
             }}
           >
-            Authoritative blueprints, policy SOPs, and techno-legal breakdowns for enterprise leaders and public data custodians navigating India&apos;s DPI and DPDP Act compliance.
+            Highlights from government workshops, institutional partnerships, academic masterclasses, and AI governance convenings across India and beyond.
           </p>
 
           {/* Search Bar */}
-          <div
+          <search
             style={{
+              display: 'block',
               maxWidth: 540,
               margin: '0 auto',
               position: 'relative',
@@ -149,17 +131,21 @@ export function InsightsArchiveView({ initialItems = [] }) {
           >
             <input
               type="search"
+              name="q"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by topic, keyword, or regulation (e.g. DEPA, DPDP, SOP)..."
-              aria-label="Search insights and publications"
+              placeholder="Search by topic, institution, or location (e.g. IIPA, Himachal)..."
+              aria-label="Search insights and engagements"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               style={{
                 width: '100%',
                 padding: isMobile ? '12px 16px 12px 42px' : '14px 20px 14px 46px',
                 borderRadius: 14,
                 border: '1.5px solid rgba(0,0,0,0.1)',
                 background: '#ffffff',
-                fontSize: '14px',
+                fontSize: '1rem',
                 fontFamily: tokens.fonts.body,
                 color: tokens.onSurface,
                 outline: 'none',
@@ -184,6 +170,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
               style={{
                 position: 'absolute',
                 left: isMobile ? 14 : 16,
@@ -195,59 +182,18 @@ export function InsightsArchiveView({ initialItems = [] }) {
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-          </div>
+          </search>
         </div>
       </section>
 
       {/* Main Content Area */}
       <section
         style={{
-          maxWidth: 1280,
+          maxWidth: 1360,
           margin: '0 auto',
-          padding: isMobile ? '28px 16px 60px' : '44px 32px 80px',
+          padding: isMobile ? '28px 16px 64px' : '44px 32px 84px',
         }}
       >
-        {/* Category Filter Pills */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: 8,
-            marginBottom: 36,
-          }}
-        >
-          {INSIGHT_CATEGORIES.map((cat) => {
-            const isSelected = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                style={{
-                  padding: isMobile ? '8px 14px' : '9px 18px',
-                  borderRadius: 6,
-                  border: isSelected
-                    ? '1.5px solid #f16a24'
-                    : '1px solid rgba(0,0,0,0.08)',
-                  background: isSelected ? '#f16a24' : '#ffffff',
-                  color: isSelected ? '#ffffff' : tokens.secondary,
-                  fontSize: isMobile ? '12.5px' : '13.5px',
-                  fontWeight: isSelected ? 700 : 500,
-                  cursor: 'pointer',
-                  fontFamily: tokens.fonts.body,
-                  boxShadow: isSelected
-                    ? '0 4px 14px rgba(241, 106, 36, 0.25)'
-                    : '0 2px 6px rgba(0,0,0,0.02)',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Results Counter */}
         <div
           style={{
@@ -262,17 +208,13 @@ export function InsightsArchiveView({ initialItems = [] }) {
           }}
         >
           <span>
-            Showing <strong>{filteredItems.length}</strong> {filteredItems.length === 1 ? 'publication' : 'publications'}
-            {selectedCategory !== 'all' && ` in ${INSIGHT_CATEGORIES.find(c => c.id === selectedCategory)?.label}`}
-            {searchQuery && ` matching "${searchQuery}"`}
+            Showing <strong>{filteredItems.length}</strong> {filteredItems.length === 1 ? 'engagement' : 'engagements'}
+            {searchQuery.trim() && ` matching "${searchQuery.trim()}"`}
           </span>
 
-          {(selectedCategory !== 'all' || searchQuery) && (
+          {searchQuery.trim() && (
             <button
-              onClick={() => {
-                setSelectedCategory('all');
-                setSearchQuery('');
-              }}
+              onClick={() => setSearchQuery('')}
               style={{
                 background: 'none',
                 border: 'none',
@@ -282,12 +224,12 @@ export function InsightsArchiveView({ initialItems = [] }) {
                 cursor: 'pointer',
               }}
             >
-              Clear filters
+              Clear search
             </button>
           )}
         </div>
 
-        {/* Publications Grid */}
+        {/* Engagements Grid */}
         {filteredItems.length === 0 ? (
           <div
             style={{
@@ -299,13 +241,10 @@ export function InsightsArchiveView({ initialItems = [] }) {
             }}
           >
             <p style={{ fontSize: 16, color: tokens.secondary, margin: '0 0 16px 0' }}>
-              No publications found matching your search.
+              No engagements found matching your search.
             </p>
             <button
-              onClick={() => {
-                setSelectedCategory('all');
-                setSearchQuery('');
-              }}
+              onClick={() => setSearchQuery('')}
               style={{
                 padding: '9px 20px',
                 borderRadius: 10,
@@ -316,24 +255,20 @@ export function InsightsArchiveView({ initialItems = [] }) {
                 cursor: 'pointer',
               }}
             >
-              Reset Filters
+              Reset Search
             </button>
           </div>
         ) : (
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(360px, 1fr))',
+              gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))',
               gap: isMobile ? '20px' : '26px',
-              marginBottom: 60,
             }}
           >
             {filteredItems.map((item) => {
               const slug = item.slug || slugify(item.title);
-              const isFlagship = item.id === 'operationalizing-depa-for-ai-training';
-              const isMoment = !item.category || item.category === 'moment';
-              const targetUrl = item.externalUrl || `/insights/${slug}/`;
-              const isExternal = Boolean(item.externalUrl);
+              const targetUrl = `/insights/${slug}/`;
 
               return (
                 <motion.article
@@ -345,12 +280,8 @@ export function InsightsArchiveView({ initialItems = [] }) {
                   style={{
                     background: '#ffffff',
                     borderRadius: 20,
-                    border: isFlagship
-                      ? '1.5px solid rgba(241, 106, 36, 0.4)'
-                      : '1px solid rgba(0,0,0,0.08)',
-                    boxShadow: isFlagship
-                      ? '0 12px 32px rgba(241, 106, 36, 0.09), 0 4px 12px rgba(0,0,0,0.03)'
-                      : '0 4px 16px rgba(0,0,0,0.03)',
+                    border: '1px solid rgba(0,0,0,0.08)',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
                     overflow: 'hidden',
@@ -358,69 +289,33 @@ export function InsightsArchiveView({ initialItems = [] }) {
                   }}
                   whileHover={{ y: -4, boxShadow: '0 12px 30px rgba(0,0,0,0.08)' }}
                 >
-                  {/* Top Flagship Strip */}
-                  {isFlagship && (
-                    <div
-                      style={{
-                        height: 4,
-                        width: '100%',
-                        background: 'linear-gradient(90deg, #f16a24 0%, #ff8c42 100%)',
-                      }}
-                    />
-                  )}
-
-                  {/* Thumbnail for moments or architecture diagram for whitepapers */}
                   {item.image && (
                     <div
                       style={{
                         position: 'relative',
                         width: '100%',
-                        height: isMoment ? 200 : 175,
+                        aspectRatio: '16 / 10',
                         background: '#f4f6f8',
                         overflow: 'hidden',
                       }}
                     >
-                      {isExternal ? (
-                        <a
-                          href={targetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ display: 'block', width: '100%', height: '100%' }}
-                          aria-label={`Read ${item.title}`}
-                        >
-                          <SafeImage
-                            src={item.image}
-                            alt={item.title}
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: item.image.endsWith('.svg') ? 'contain' : 'cover',
-                              objectPosition: 'center',
-                              padding: item.image.endsWith('.svg') ? '12px' : 0,
-                              display: 'block',
-                            }}
-                          />
-                        </a>
-                      ) : (
-                        <Link
-                          href={targetUrl}
-                          style={{ display: 'block', width: '100%', height: '100%' }}
-                          aria-label={`Read ${item.title}`}
-                        >
-                          <SafeImage
-                            src={item.image}
-                            alt={item.title}
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: item.image.endsWith('.svg') ? 'contain' : 'cover',
-                              objectPosition: 'center',
-                              padding: item.image.endsWith('.svg') ? '12px' : 0,
-                              display: 'block',
-                            }}
-                          />
-                        </Link>
-                      )}
+                      <Link
+                        href={targetUrl}
+                        style={{ display: 'block', width: '100%', height: '100%' }}
+                        aria-label={`View ${item.title}`}
+                      >
+                        <SafeImage
+                          src={item.image}
+                          alt={item.title}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center',
+                            display: 'block',
+                          }}
+                        />
+                      </Link>
                     </div>
                   )}
 
@@ -438,6 +333,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
+                        gap: 8,
                         marginBottom: 12,
                       }}
                     >
@@ -452,16 +348,12 @@ export function InsightsArchiveView({ initialItems = [] }) {
                           fontWeight: 700,
                           letterSpacing: '0.04em',
                           textTransform: 'uppercase',
-                          background: isFlagship
-                            ? 'rgba(241, 106, 36, 0.12)'
-                            : isMoment
-                            ? '#edf2f7'
-                            : 'rgba(241, 106, 36, 0.08)',
-                          color: isFlagship || !isMoment ? tokens.primary : '#4a5568',
+                          background: '#edf2f7',
+                          color: '#4a5568',
                           fontFamily: tokens.fonts.body,
                         }}
                       >
-                        {item.badge || (item.category === 'whitepaper' ? 'Whitepaper' : item.category === 'sop' ? 'Policy SOP' : item.category === 'brief' ? 'Regulatory Brief' : 'Field Engagement')}
+                        {item.location || 'Field Engagement'}
                       </span>
 
                       <span
@@ -469,14 +361,15 @@ export function InsightsArchiveView({ initialItems = [] }) {
                           fontSize: 11.5,
                           color: '#718096',
                           fontFamily: tokens.fonts.body,
+                          flexShrink: 0,
                         }}
                       >
-                        {item.readTime || formatDate(item.datePublished)}
+                        {formatDate(item.datePublished)}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3
+                    <h2
                       style={{
                         fontFamily: tokens.fonts.display,
                         fontSize: '18px',
@@ -487,24 +380,13 @@ export function InsightsArchiveView({ initialItems = [] }) {
                         margin: '0 0 8px 0',
                       }}
                     >
-                      {isExternal ? (
-                        <a
-                          href={targetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: 'inherit', textDecoration: 'none' }}
-                        >
-                          {item.title}
-                        </a>
-                      ) : (
-                        <Link
-                          href={targetUrl}
-                          style={{ color: 'inherit', textDecoration: 'none' }}
-                        >
-                          {item.title}
-                        </Link>
-                      )}
-                    </h3>
+                      <Link
+                        href={targetUrl}
+                        style={{ color: 'inherit', textDecoration: 'none' }}
+                      >
+                        {item.title}
+                      </Link>
+                    </h2>
 
                     {/* Description */}
                     <p
@@ -520,7 +402,7 @@ export function InsightsArchiveView({ initialItems = [] }) {
                       {item.description}
                     </p>
 
-                    {/* Action buttons */}
+                    {/* Action button */}
                     <div
                       style={{
                         display: 'flex',
@@ -531,82 +413,27 @@ export function InsightsArchiveView({ initialItems = [] }) {
                         borderTop: '1px solid rgba(0,0,0,0.06)',
                       }}
                     >
-                      {isExternal ? (
-                        <a
-                          href={targetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            flex: 1,
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 6,
-                            padding: '9px 14px',
-                            borderRadius: 10,
-                            background: '#191c1e',
-                            color: '#ffffff',
-                            fontSize: 12.5,
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            fontFamily: tokens.fonts.display,
-                          }}
-                        >
-                          <span>Read Article</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <Link
-                          href={targetUrl}
-                          style={{
-                            flex: 1,
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 6,
-                            padding: '9px 14px',
-                            borderRadius: 10,
-                            background: isFlagship
-                              ? tokens.primary
-                              : '#191c1e',
-                            color: '#ffffff',
-                            fontSize: 12.5,
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            fontFamily: tokens.fonts.display,
-                          }}
-                        >
-                          <span>
-                            {isFlagship
-                              ? 'Read Whitepaper'
-                              : isMoment
-                              ? 'View Engagement'
-                              : 'Read Insight'}
-                          </span>
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                      )}
-
-                      {item.downloadPdf && (
-                        <a
-                          href={item.downloadPdf}
-                          download="DEPA-for-AI-Training-Blueprint.pdf"
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            padding: '9px 12px',
-                            borderRadius: 10,
-                            border: '1px solid rgba(0,0,0,0.12)',
-                            background: '#ffffff',
-                            color: tokens.secondary,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            textDecoration: 'none',
-                          }}
-                        >
-                          PDF
-                        </a>
-                      )}
+                      <Link
+                        href={targetUrl}
+                        style={{
+                          flex: 1,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 6,
+                          padding: '9px 14px',
+                          borderRadius: 10,
+                          background: '#191c1e',
+                          color: '#ffffff',
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                          fontFamily: tokens.fonts.display,
+                        }}
+                      >
+                        <span>View Engagement</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
                     </div>
                   </div>
                 </motion.article>
@@ -614,124 +441,6 @@ export function InsightsArchiveView({ initialItems = [] }) {
             })}
           </div>
         )}
-
-        {/* Executive Lead Capture Block */}
-        <div
-          style={{
-            background: 'linear-gradient(135deg, #191c1e 0%, #2b3035 100%)',
-            borderRadius: 24,
-            padding: isMobile ? '32px 20px' : '48px 44px',
-            color: '#ffffff',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.18)',
-            display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr',
-            gap: isMobile ? '24px' : '40px',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: '#ff8c42',
-                marginBottom: 8,
-                fontFamily: tokens.fonts.body,
-              }}
-            >
-              Stay Ahead of Indian AI Regulation
-            </div>
-            <h2
-              style={{
-                fontFamily: tokens.fonts.display,
-                fontSize: isMobile ? '22px' : '28px',
-                fontWeight: 800,
-                letterSpacing: '-0.025em',
-                margin: '0 0 10px 0',
-                lineHeight: 1.25,
-              }}
-            >
-              Receive Our Monthly Executive Intelligence Briefings
-            </h2>
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'rgba(255, 255, 255, 0.8)',
-                lineHeight: 1.6,
-                fontFamily: tokens.fonts.body,
-                margin: 0,
-              }}
-            >
-              Curated breakdowns of DEPA for AI Training standards, DPDP Act compliance notices, and turnkey governance frameworks for enterprise leadership.
-            </p>
-          </div>
-
-          <div>
-            {newsletterSubmitted ? (
-              <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.12)',
-                  borderRadius: 14,
-                  padding: '20px',
-                  textAlign: 'center',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                }}
-              >
-                <div style={{ fontSize: 16, fontWeight: 700, color: '#ffffff', marginBottom: 4 }}>
-                  Subscription Confirmed
-                </div>
-                <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>
-                  Thank you for subscribing to GovernAI Intelligence Briefings.
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleNewsletterSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ display: 'flex', gap: 8, flexDirection: isMobile ? 'column' : 'row' }}>
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter corporate or official email..."
-                    style={{
-                      flex: 1,
-                      padding: '12px 16px',
-                      borderRadius: 12,
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      color: '#ffffff',
-                      fontSize: 14,
-                      fontFamily: tokens.fonts.body,
-                      outline: 'none',
-                    }}
-                  />
-                  <button
-                    type="submit"
-                    style={{
-                      padding: '12px 22px',
-                      borderRadius: 12,
-                      background: tokens.primary,
-                      color: '#ffffff',
-                      border: 'none',
-                      fontSize: 13.5,
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      fontFamily: tokens.fonts.display,
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    Subscribe
-                  </button>
-                </div>
-                <div style={{ fontSize: 11.5, color: 'rgba(255, 255, 255, 0.6)', fontFamily: tokens.fonts.body }}>
-                  Zero spam. Published exclusively for executive, legal, and government leadership.
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
       </section>
     </div>
   );

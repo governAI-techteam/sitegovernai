@@ -70,7 +70,7 @@ const inputBase = {
   borderRadius: 12,
   border: '1.5px solid rgba(16,24,40,0.1)',
   background: '#fff',
-  fontSize: 14.5,
+  fontSize: '1rem',
   fontFamily: tokens.fonts.body,
   color: tokens.onSurface,
   outline: 'none',
@@ -93,7 +93,7 @@ function useFocusStyle() {
 export function ContactSection() {
   const focus = useFocusStyle();
   const [form, setForm] = useState({
-    name: '', email: '', org: '', type: INQUIRY_TYPES[0], message: '',
+    name: '', email: '', org: '', type: INQUIRY_TYPES[0], message: '', _honey: '',
   });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
@@ -103,6 +103,18 @@ export function ContactSection() {
     e.preventDefault();
     if (status === 'sending') return;
 
+    // Honeypot check — silently discard automated bot submissions
+    if (form._honey) {
+      setStatus('sent');
+      return;
+    }
+
+    const cleanName = form.name.trim().slice(0, 120);
+    const cleanEmail = form.email.trim().slice(0, 254);
+    const cleanOrg = form.org.trim().slice(0, 160);
+    const cleanMessage = form.message.trim().slice(0, 3000);
+    if (!cleanName || !cleanEmail || !cleanMessage) return;
+
     setStatus('sending');
 
     try {
@@ -110,13 +122,14 @@ export function ContactSection() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          organisation: form.org || '-',
+          name: cleanName,
+          email: cleanEmail,
+          organisation: cleanOrg || '-',
           interest: form.type,
-          message: form.message,
-          _subject: `New enquiry (${form.type}) - ${form.name}`,
-          _replyto: form.email,
+          message: cleanMessage,
+          _honey: '',
+          _subject: `New enquiry (${form.type}) - ${cleanName}`,
+          _replyto: cleanEmail,
           _cc: 'parishrutjassal2780@gmail.com',
           _template: 'table',
           _captcha: 'false',
@@ -127,11 +140,11 @@ export function ContactSection() {
       const data = await res.json();
       if (data.success === 'true' || data.success === true) {
         setStatus('sent');
-        setForm({ name: '', email: '', org: '', type: INQUIRY_TYPES[0], message: '' });
+        setForm({ name: '', email: '', org: '', type: INQUIRY_TYPES[0], message: '', _honey: '' });
       } else {
         throw new Error('Submission not accepted');
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
     }
   };
@@ -263,6 +276,8 @@ export function ContactSection() {
               {status === 'sent' ? (
                 <motion.div
                   key="sent"
+                  role="status"
+                  aria-live="polite"
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
@@ -291,33 +306,55 @@ export function ContactSection() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onSubmit={handleSubmit}
-                  style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
+                  style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 18 }}
                 >
+                  {/* Visually-hidden honeypot field to trap automated spam bots */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    value={form._honey}
+                    onChange={set('_honey')}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      clipPath: 'inset(50%)',
+                      overflow: 'hidden',
+                      width: 1,
+                      height: 1,
+                      margin: -1,
+                      padding: 0,
+                      border: 0,
+                      whiteSpace: 'nowrap',
+                    }}
+                  />
+
                   <div className="contact-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                     <Field label="Full name" required>
-                      <input {...focus} required value={form.name} onChange={set('name')} placeholder="Enter your Full Name" style={inputBase} />
+                      <input {...focus} name="name" required maxLength={120} autoComplete="name" value={form.name} onChange={set('name')} placeholder="Enter your Full Name" style={inputBase} />
                     </Field>
                     <Field label="Work email" required>
-                      <input {...focus} required type="email" value={form.email} onChange={set('email')} placeholder="Enter your Professional Email" style={inputBase} />
+                      <input {...focus} name="email" required maxLength={254} autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} type="email" value={form.email} onChange={set('email')} placeholder="Enter your Professional Email" style={inputBase} />
                     </Field>
                   </div>
 
                   <Field label="Organisation">
-                    <input {...focus} value={form.org} onChange={set('org')} placeholder="Enterprise / Company / University / Government Organisation" style={inputBase} />
+                    <input {...focus} name="organisation" maxLength={160} autoComplete="organization" value={form.org} onChange={set('org')} placeholder="Enterprise / Company / University / Government Organisation" style={inputBase} />
                   </Field>
 
                   <Field label="How can we help?" required>
-                    <select {...focus} value={form.type} onChange={set('type')} style={{ ...inputBase, cursor: 'pointer', appearance: 'none', backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'12\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23515f74\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 16px center' }}>
+                    <select {...focus} name="interest" value={form.type} onChange={set('type')} style={{ ...inputBase, cursor: 'pointer', appearance: 'none', backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'12\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23515f74\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 16px center' }}>
                       {INQUIRY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </Field>
 
                   <Field label="Message" required>
-                    <textarea {...focus} required value={form.message} onChange={set('message')} rows={5} placeholder="Tell us about your goals, timeline, and team size…" style={{ ...inputBase, resize: 'vertical', minHeight: 120, lineHeight: 1.6 }} />
+                    <textarea {...focus} name="message" required maxLength={3000} value={form.message} onChange={set('message')} rows={5} placeholder="Tell us about your goals, timeline, and team size…" style={{ ...inputBase, resize: 'vertical', minHeight: 120, lineHeight: 1.6 }} />
                   </Field>
 
                   {status === 'error' && (
-                    <div style={{
+                    <div role="alert" style={{
                       display: 'flex', alignItems: 'center', gap: 10,
                       padding: '12px 14px', borderRadius: 12,
                       background: 'rgba(186,26,26,0.07)', border: '1px solid rgba(186,26,26,0.2)',

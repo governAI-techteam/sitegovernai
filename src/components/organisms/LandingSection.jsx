@@ -54,9 +54,9 @@ export function LandingSection({ sectionRefs }) {
         position: 'relative',
         overflow: 'hidden',
         padding: isMobile
-          ? 'calc(env(safe-area-inset-top, 0px) + 92px) 22px 48px'
-          : '128px 24px 72px',
-        minHeight: isMobile ? '100svh' : 'auto',
+          ? 'calc(env(safe-area-inset-top, 0px) + 116px) 20px 56px'
+          : '108px 24px 56px',
+        minHeight: isMobile ? 'auto' : 'min(88dvh, 780px)',
         display: 'flex',
         alignItems: isMobile ? 'flex-start' : 'center',
       }}
@@ -76,15 +76,15 @@ export function LandingSection({ sectionRefs }) {
 
       <Container style={{ position: 'relative', zIndex: 1, width: '100%' }}>
           <div
-            className="responsive-flex"
+            className="hero-layout responsive-flex"
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 'clamp(16px, 1.5vw, 28px)',
-              paddingLeft: 'clamp(0px, 0.5vw, 12px)',
+              gap: 'clamp(20px, 2.2vw, 40px)',
+              paddingLeft: 'clamp(0px, 0.5vw, 8px)',
             }}
           >
-            <div style={{ flex: '1 1 52%', textAlign: isMobile ? 'left' : 'left', marginTop: isMobile ? 0 : '1.5vw' }}>
+            <div className="hero-text-col" style={{ flex: '1 1 54%', minWidth: 0, textAlign: 'left', marginTop: isMobile ? 0 : '0.5vw' }}>
             {/* Headline — Staggered Line Reveal */}
             <motion.h1
               variants={containerVariants}
@@ -92,11 +92,11 @@ export function LandingSection({ sectionRefs }) {
               animate="visible"
               style={{
                 fontFamily: tokens.fonts.display,
-                fontSize: isMobile ? 'clamp(29px, 8.5vw, 38px)' : 'clamp(24px, 3.2vw, 44px)',
+                fontSize: isMobile ? 'clamp(22px, 6.2vw, 34px)' : 'clamp(28px, 2.85vw, 46px)',
                 fontWeight: 800,
                 letterSpacing: '-0.04em',
-                lineHeight: 1.1,
-                marginBottom: isMobile ? '20px' : 'clamp(28px, 3vw, 40px)',
+                lineHeight: 1.12,
+                marginBottom: isMobile ? '20px' : 'clamp(24px, 2.4vw, 34px)',
                 color: tokens.onSurface,
               }}
             >
@@ -149,11 +149,11 @@ export function LandingSection({ sectionRefs }) {
               whileInView="visible"
               viewport={{ once: true }}
               style={{
-                fontSize: isMobile ? '15.5px' : 'clamp(17px, 1.3vw, 19px)',
+                fontSize: isMobile ? '15.5px' : 'clamp(16px, 1.25vw, 18.5px)',
                 color: tokens.secondary,
-                maxWidth: isMobile ? '100%' : 440,
+                maxWidth: isMobile ? '100%' : 520,
                 lineHeight: isMobile ? 1.68 : 1.65,
-                marginBottom: isMobile ? 30 : 18,
+                marginBottom: isMobile ? 30 : 20,
                 fontFamily: tokens.fonts.body,
               }}
             >
@@ -209,7 +209,7 @@ export function LandingSection({ sectionRefs }) {
               <motion.button
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => router.push('/contact')}
+                onClick={() => router.push('/contact/')}
                 style={{
                   background: 'rgba(255,255,255,0.7)',
                   backdropFilter: 'blur(8px)',
@@ -268,17 +268,19 @@ export function LandingSection({ sectionRefs }) {
 
           {/* Hero Visual — India Conquest Map */}
           <motion.div
-            className="hide-on-mobile"
+            className="hero-map-col"
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
             style={{
-              flex: '1 1 48%',
+              flex: '1 1 46%',
+              minWidth: 0,
               position: 'relative',
+              paddingTop: 12,
             }}
           >
-            <div style={{ position: 'relative', zIndex: 4, maxWidth: 560, margin: '0 0 0 auto' }}>
+            <div style={{ position: 'relative', zIndex: 4, maxWidth: 580, margin: '0 0 0 auto' }}>
               <IndiaConquestMap />
             </div>
           </motion.div>

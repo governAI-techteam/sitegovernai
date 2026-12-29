@@ -87,7 +87,7 @@ GovernAI is deeply familiar with and provides advisory on:
 
 - **Sitemap**: https://www.governai.info/sitemap.xml
 - **Robots.txt**: https://www.governai.info/robots.txt
-- The website contains 43 pages (1 homepage + 1 contact page + 41 insight articles)
+- The website contains 46 pages (1 homepage + 1 contact page + 1 insights archive + 43 field engagement pages)
 
 ## Citation
 

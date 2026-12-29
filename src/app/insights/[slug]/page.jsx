@@ -1,8 +1,11 @@
+import { notFound } from 'next/navigation';
 import { PageNav } from '@/components/organisms/PageNav';
 import { Footer } from '@/components/organisms/Footer';
 import { PublicationReader } from '@/components/organisms/PublicationReader';
 import { insightsData, getInsightBySlug, slugify } from '@/config/insightsData';
-import { articleSchema, breadcrumbSchema, eventSchema } from '@/config/seo';
+import { articleSchema, breadcrumbSchema, eventSchema, safeJsonLd } from '@/config/seo';
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return insightsData.map((item) => ({ slug: item.slug || slugify(item.title) }));
@@ -20,16 +23,7 @@ export default async function InsightPage({ params }) {
   const insight = getInsightBySlug(slug);
 
   if (!insight) {
-    return (
-      <>
-        <PageNav />
-        <div style={{ padding: '140px 24px', textAlign: 'center', minHeight: '60vh' }}>
-          <h1 style={{ fontSize: 32, fontWeight: 800, marginBottom: 12 }}>Publication Not Found</h1>
-          <p style={{ color: '#666', marginBottom: 24 }}>The publication or insight you are looking for does not exist.</p>
-        </div>
-        <Footer />
-      </>
-    );
+    notFound();
   }
 
   const currentIndex = insightsData.findIndex(
@@ -56,7 +50,7 @@ export default async function InsightPage({ params }) {
   const jsonLd = [
     breadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Insights & Research', path: '/insights/' },
+      { name: 'Insights', path: '/insights/' },
       { name: insight.title, path: `/insights/${slug}/` },
     ]),
     articleSchema(insightData),
@@ -78,7 +72,7 @@ export default async function InsightPage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <PageNav />
       <PublicationReader
