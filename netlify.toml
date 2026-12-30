@@ -5,7 +5,8 @@
   publish = "out"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
+  SECRETS_SCAN_OMIT_KEYS = "SMTP_HOST,SMTP_PORT,SMTP_USER,NEXT_PUBLIC_RAZORPAY_KEY_ID,RAZORPAY_KEY_ID"
 
 # ── Cache-Control for immutable hashed assets ──
 [[headers]]
